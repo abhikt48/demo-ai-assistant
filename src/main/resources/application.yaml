@@ -6,6 +6,19 @@ spring:
     username: abhishek
     password:
   ai:
+    model:
+      chat: openai
+      embedding: ollama
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        table-name: rag_documents
+        dimension: 768
+        initialize-schema: true
     chat:
       memory:
         repository:
