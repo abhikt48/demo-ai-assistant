@@ -12,6 +12,8 @@ import org.springframework.ai.chat.prompt.SystemPromptTemplate;
 import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Map;
@@ -28,6 +30,7 @@ public class TechService {
         this.chatMemory = chatMemory;
     }
 
+    @Transactional(propagation = Propagation.REQUIRED)
     public TechConcept explainTechConcept(ChatRequest chatRequest){
         BeanOutputConverter<TechConcept> outputConverter = new BeanOutputConverter<>(TechConcept.class);
 
